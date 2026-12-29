@@ -40,7 +40,7 @@ $ appjail oci run -Pd \
     -e WORKER_ENVIRONMENT_BLACKLIST="DOCKER_BUILDBOT* BUILDBOT_ENV_* BUILDBOT_1* WORKER_ENVIRONMENT_BLACKLIST" \
     -o pkg=git-tiny \
     -o pkg=py312-pyflakes \
-    ghcr.io/appjail-makejails/buildbot:15.1-worker buildbot-worker
+    ghcr.io/appjail-makejails/buildbot:15.2-worker buildbot-worker
 ```
 
 ---
@@ -69,19 +69,19 @@ Click on “Builds” at the left to open the submenu and then [Builders](http:/
 ```yaml
 build:
   variants:
-    - tag: 15.1-master
+    - tag: 15.2-master
       containerfile: Containerfile.master
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PYVER: "312"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-worker
+    - tag: 15.2-worker
       containerfile: Containerfile.worker
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PYVER: "312"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
